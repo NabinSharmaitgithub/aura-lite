@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.aura.aura_ui.ui.theme.LocalMonoScheme
 import com.aura.aura_ui.ui.theme.MonoStyleSmall
+import com.aura.aura_ui.ui.theme.glossyPillBrush
+import com.aura.aura_ui.ui.theme.liquidGlass
 
 /** Persistent run status strip bound to StatusNarrator/agent run state. */
 @Composable
@@ -35,8 +37,7 @@ fun StatusStrip(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(999.dp))
-            .background(mono.surface)
+            .liquidGlass(mono, RoundedCornerShape(999.dp), elevation = 5.dp)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -47,7 +48,7 @@ fun StatusStrip(
         Text(
             text = if (detail.isNullOrBlank()) status else "$status · $detail",
             style = MonoStyleSmall,
-            color = mono.textSecondary,
+            color = mono.textPrimary,
             maxLines = 1,
         )
     }
@@ -65,7 +66,7 @@ fun PausePill(
     Row(
         modifier = modifier
             .clip(CircleShape)
-            .background(mono.ink)
+            .background(mono.glossyPillBrush())
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -73,7 +74,7 @@ fun PausePill(
         Icon(
             imageVector = if (paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
             contentDescription = if (paused) "Resume" else "Pause",
-            tint = mono.canvas,
+            tint = mono.textOnInk,
             modifier = Modifier.size(20.dp).clip(CircleShape).clickable { onTogglePause() },
         )
         Spacer(Modifier.size(2.dp))

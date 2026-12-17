@@ -103,7 +103,7 @@ fun OnboardingScreen(vm: AuraViewModel, onFinished: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(mono.canvas).statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,

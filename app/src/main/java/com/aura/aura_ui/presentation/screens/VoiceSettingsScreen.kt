@@ -1,7 +1,6 @@
 package com.aura.aura_ui.presentation.screens
 
 import android.content.Context
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -119,7 +118,6 @@ fun VoiceSettingsScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(scheme.canvas),
     ) {
         MonoTopBar(
             title = "Voice",

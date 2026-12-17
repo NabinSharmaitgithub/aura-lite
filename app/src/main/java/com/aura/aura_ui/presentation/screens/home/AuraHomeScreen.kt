@@ -151,7 +151,6 @@ fun AuraHomeScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(cs.canvas),
     ) {
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
             Spacer(Modifier.height(14.dp))

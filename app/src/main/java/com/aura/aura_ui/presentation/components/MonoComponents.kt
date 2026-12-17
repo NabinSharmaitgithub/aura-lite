@@ -34,9 +34,16 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.aura.aura_ui.R
 import com.aura.aura_ui.ui.theme.Mono
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import com.aura.aura_ui.ui.theme.glassBorderBrush
+import com.aura.aura_ui.ui.theme.glossyPillBrush
+import com.aura.aura_ui.ui.theme.liquidGlass
+import com.aura.aura_ui.ui.theme.smokedGlass
 
 // ============================================================================
-// MONO COMPONENTS — shared building blocks of the production design language.
+// MONO COMPONENTS — shared Liquid Glass building blocks (MONO identity).
 //
 // One pill, one card, one badge — defined once so app + overlay stay visually
 // identical. Spec: docs/superpowers/specs/2026-07-08-production-ui-redesign-design.md
@@ -57,7 +64,6 @@ fun MonoPillButton(
     content: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val scheme = rememberMonoScheme()
-    val bg = if (scheme.isDark) Color.White else Mono.Ink
     val fg = if (scheme.isDark) Mono.Ink else Mono.TextOnInk
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -70,12 +76,17 @@ fun MonoPillButton(
         onClick = onClick,
         enabled = enabled,
         shape = Mono.ShapePill,
-        color = if (enabled) bg else bg.copy(alpha = 0.4f),
+        color = Color.Transparent,
         interactionSource = interaction,
-        modifier = modifier.graphicsLayer {
-            scaleX = scale
-            scaleY = scale
-        },
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                alpha = if (enabled) 1f else 0.4f
+            }
+            .clip(Mono.ShapePill)
+            .background(scheme.glossyPillBrush(pressed))
+            .border(1.dp, scheme.glassBorderBrush(), Mono.ShapePill),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
@@ -112,8 +123,6 @@ fun MonoInkCard(
     content: @Composable () -> Unit,
 ) {
     val scheme = rememberMonoScheme()
-    val fill = if (scheme.isDark) scheme.card else Mono.Ink
-    val border = if (scheme.isDark) BorderStroke(1.dp, scheme.outline) else null
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -129,18 +138,16 @@ fun MonoInkCard(
         Surface(
             onClick = onClick,
             shape = Mono.ShapeCard,
-            color = fill,
-            border = border,
+            color = Color.Transparent,
             interactionSource = interaction,
-            modifier = scaled,
+            modifier = scaled.smokedGlass(scheme, Mono.ShapeCard),
             content = content,
         )
     } else {
         Surface(
             shape = Mono.ShapeCard,
-            color = fill,
-            border = border,
-            modifier = modifier,
+            color = Color.Transparent,
+            modifier = modifier.smokedGlass(scheme, Mono.ShapeCard),
             content = content,
         )
     }
@@ -158,17 +165,15 @@ fun MonoCanvasCard(
         Surface(
             onClick = onClick,
             shape = Mono.ShapeCard,
-            color = scheme.card,
-            border = BorderStroke(1.dp, scheme.outline),
-            modifier = modifier,
+            color = Color.Transparent,
+            modifier = modifier.liquidGlass(scheme, Mono.ShapeCard),
             content = content,
         )
     } else {
         Surface(
             shape = Mono.ShapeCard,
-            color = scheme.card,
-            border = BorderStroke(1.dp, scheme.outline),
-            modifier = modifier,
+            color = Color.Transparent,
+            modifier = modifier.liquidGlass(scheme, Mono.ShapeCard),
             content = content,
         )
     }

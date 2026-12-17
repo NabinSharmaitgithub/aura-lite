@@ -30,21 +30,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aura.aura_ui.ui.theme.Mono
 import com.aura.aura_ui.ui.theme.MonoScheme
+import androidx.compose.foundation.shape.CircleShape
+import com.aura.aura_ui.ui.theme.LocalMonoScheme
+import com.aura.aura_ui.ui.theme.liquidGlass
 
 // ============================================================================
-// MONO LIST KIT — the grouped-list language of the redesigned hub/settings
+// MONO LIST KIT — the Liquid Glass grouped-list language of hub/settings
 // screens (per the approved references): section labels above white/charcoal
 // cards, rows with a small icon chip + title + chevron/toggle, hairline
 // dividers, red reserved for destructive rows. Theme-aware via MonoScheme.
 // ============================================================================
 
 /**
- * The app's grouped-list scheme. Dark mode was removed as a user-facing app
- * setting, so every in-app surface renders light; the overlay owns its own fixed
- * dark palette separately.
+ * The app's grouped-list scheme, following the theme provided by AuraTheme
+ * (the user's dark-mode setting). Liquid Glass ships both twins — pearl
+ * glass in light, smoked glass in dark — so this must not force light.
+ * Surfaces composed outside AuraTheme (overlays) fall back to light here and
+ * pin their own palette where they need dark.
  */
 @Composable
-fun rememberMonoScheme(): MonoScheme = Mono.scheme(dark = false)
+fun rememberMonoScheme(): MonoScheme = LocalMonoScheme.current
 
 /**
  * Large-title top bar with optional back button, on the canvas.
@@ -119,8 +124,8 @@ fun MonoCardGroup(
 ) {
     Surface(
         shape = Mono.ShapeCard,
-        color = scheme.card,
-        modifier = modifier.fillMaxWidth(),
+        color = Color.Transparent,
+        modifier = modifier.fillMaxWidth().liquidGlass(scheme, Mono.ShapeCard),
     ) {
         Column {
             ColumnScopeMarker(scheme).content()
@@ -165,9 +170,9 @@ fun ColumnScopeMarker.MonoRow(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Surface(
-                shape = Mono.ShapeChip,
-                color = if (destructive) Mono.BloodContainer else scheme.chip,
-                modifier = Modifier.size(38.dp),
+                shape = CircleShape,
+                color = if (destructive) Mono.BloodContainer.copy(alpha = 0.75f) else Color.Transparent,
+                modifier = Modifier.size(40.dp).liquidGlass(scheme, CircleShape, strong = true, elevation = 3.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -214,8 +219,8 @@ fun ColumnScopeMarker.MonoRow(
 }
 
 /**
- * Capsule switch (2026-07-10): ON = ink track with white thumb (cream track +
- * ink thumb in dark theme) — the black-object-on-light language, no iOS green.
+ * Liquid Glass switch: ON = green glass track with white thumb (green is
+ * sanctioned only here and for live dots, per the approved mockups).
  * Nullable [onCheckedChange] renders a read-only (disabled) switch.
  */
 @Composable
@@ -224,8 +229,8 @@ fun MonoSwitch(
     onCheckedChange: ((Boolean) -> Unit)?,
     scheme: MonoScheme,
 ) {
-    val onTrack = if (scheme.isDark) Color(0xFFF0EDE5) else Color(0xFF1C1A17)
-    val onThumb = if (scheme.isDark) Color(0xFF1C1A17) else Color.White
+    val onTrack = Mono.ToggleGreen
+    val onThumb = Color.White
     Switch(
         checked = checked,
         onCheckedChange = onCheckedChange,
@@ -255,7 +260,7 @@ fun MonoSegmented(
     scheme: MonoScheme,
     modifier: Modifier = Modifier,
 ) {
-    Surface(shape = Mono.ShapePill, color = scheme.chip, modifier = modifier) {
+    Surface(shape = Mono.ShapePill, color = Color.Transparent, modifier = modifier.liquidGlass(scheme, Mono.ShapePill, elevation = 4.dp)) {
         Row(modifier = Modifier.padding(3.dp)) {
             options.forEachIndexed { i, label ->
                 val selected = i == selectedIndex

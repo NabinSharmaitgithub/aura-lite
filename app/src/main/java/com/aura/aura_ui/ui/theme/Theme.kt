@@ -7,6 +7,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -19,9 +20,9 @@ private fun schemeFor(mono: MonoScheme) = if (mono.isDark) {
         onSecondary = mono.textOnInk,
         background = mono.canvas,
         onBackground = mono.textPrimary,
-        surface = mono.surface,
+        surface = if (mono.isDark) Color(0xF21C1C1F) else Color(0xF2FFFFFF),
         onSurface = mono.textPrimary,
-        surfaceVariant = mono.surfaceElevated,
+        surfaceVariant = if (mono.isDark) Color(0xFF26262A) else Color(0xFFEDEBE6),
         onSurfaceVariant = mono.textSecondary,
         outline = mono.outline,
         error = mono.blood,
@@ -36,9 +37,9 @@ private fun schemeFor(mono: MonoScheme) = if (mono.isDark) {
         onSecondary = mono.textOnInk,
         background = mono.canvas,
         onBackground = mono.textPrimary,
-        surface = mono.surface,
+        surface = if (mono.isDark) Color(0xF21C1C1F) else Color(0xF2FFFFFF),
         onSurface = mono.textPrimary,
-        surfaceVariant = mono.surfaceElevated,
+        surfaceVariant = if (mono.isDark) Color(0xFF26262A) else Color(0xFFEDEBE6),
         onSurfaceVariant = mono.textSecondary,
         outline = mono.outline,
         error = mono.blood,

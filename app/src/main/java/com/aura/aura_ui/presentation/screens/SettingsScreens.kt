@@ -93,6 +93,7 @@ import com.aura.aura_ui.ui.components.SecondaryButton
 import com.aura.aura_ui.ui.components.SectionHeader
 import com.aura.aura_ui.ui.components.SurfaceCard
 import com.aura.aura_ui.ui.theme.LocalMonoScheme
+import com.aura.aura_ui.ui.theme.liquidGlass
 import com.aura.aura_ui.ui.theme.MonoStyle
 import com.aura.aura_ui.ui.theme.MonoStyleSmall
 import com.google.zxing.BarcodeFormat
@@ -124,10 +125,10 @@ fun MonoSettingsScreen(vm: AuraViewModel, onNavigate: (String) -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
-                        Modifier.size(46.dp).clip(CircleShape).background(mono.ink),
+                        Modifier.size(48.dp).liquidGlass(mono, CircleShape, strong = true, elevation = 5.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(Icons.Outlined.Person, contentDescription = null, tint = mono.textOnInk, modifier = Modifier.size(22.dp))
+                        Icon(Icons.Outlined.Person, contentDescription = null, tint = mono.textPrimary, modifier = Modifier.size(22.dp))
                     }
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {

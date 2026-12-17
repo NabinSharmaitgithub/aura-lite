@@ -89,7 +89,6 @@ fun ProfileScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(mono.canvas)
             .statusBarsPadding(),
         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 20.dp),
     ) {
