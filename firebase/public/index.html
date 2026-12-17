@@ -390,22 +390,27 @@
   </div>
 
   <script>
-    // Firebase Configuration for project: aura-android-use-nabin
-    const firebaseConfig = {
-      apiKey: "AIzaSyBYQIUSF3ROmIs79Sya9UeO4h2exBASw0s",
-      authDomain: "aura-android-use-nabin.firebaseapp.com",
-      databaseURL: "https://aura-android-use-nabin-default-rtdb.firebaseio.com",
-      projectId: "aura-android-use-nabin",
-      storageBucket: "aura-android-use-nabin.firebasestorage.app",
-      messagingSenderId: "757780584787",
-      appId: "1:757780584787:web:c13q9cd3evs6uijhpt7l5l0j"
-    };
+    // Firebase config is loaded from Firebase Hosting's reserved
+    // /__/firebase/init.json at runtime, so no apiKey is committed to the
+    // repository (CI's secret scan rejects committed key patterns, and the
+    // page only works when served from Firebase Hosting anyway).
+    let auth = null;
+    let db = null;
+    let rtdb = null;
 
-    // Initialize Firebase
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    const rtdb = firebase.database();
+    async function initFirebase() {
+      const res = await fetch('/__/firebase/init.json');
+      if (!res.ok) throw new Error('Firebase config unavailable (serve this page from Firebase Hosting)');
+      const firebaseConfig = await res.json();
+      // init.json may omit the Realtime Database URL; keep it explicit.
+      firebaseConfig.databaseURL =
+        'https://aura-android-use-nabin-default-rtdb.firebaseio.com';
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      db = firebase.firestore();
+      rtdb = firebase.database();
+      observeAuthState();
+    }
 
     let currentMode = 'signin';
 
@@ -440,6 +445,7 @@
       submitBtn.textContent = 'Processing...';
 
       try {
+        if (!auth) throw new Error('Firebase is still loading, try again in a moment');
         if (currentMode === 'signin') {
           await auth.signInWithEmailAndPassword(email, password);
         } else {
@@ -457,6 +463,7 @@
       clearAlert();
       const provider = new firebase.auth.GoogleAuthProvider();
       try {
+        if (!auth) throw new Error('Firebase is still loading, try again in a moment');
         await auth.signInWithPopup(provider);
       } catch (err) {
         showAlert(err.message || 'Google sign-in failed');
@@ -484,7 +491,8 @@
       clearAlert();
     }
 
-    // Auth state observer
+    // Auth state observer (registered once Firebase has initialised)
+    function observeAuthState() {
     auth.onAuthStateChanged((user) => {
       const authView = document.getElementById('authView');
       const dashboardView = document.getElementById('dashboardView');
@@ -510,6 +518,9 @@
         dashboardView.style.display = 'none';
       }
     });
+    }
+
+    initFirebase().catch((err) => showAlert(err.message || 'Firebase failed to initialise'));
   </script>
 </body>
 </html>
