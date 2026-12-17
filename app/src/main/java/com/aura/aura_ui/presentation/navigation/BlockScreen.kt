@@ -41,7 +41,6 @@ fun BlockScreen(title: String, message: String, updateUrl: String?, scheme: Mono
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(scheme.canvas)
             .padding(32.dp),
         contentAlignment = Alignment.Center,
     ) {

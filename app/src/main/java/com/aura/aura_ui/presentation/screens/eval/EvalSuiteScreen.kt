@@ -83,7 +83,6 @@ fun EvalSuiteScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(scheme.canvas)
             .padding(horizontal = 16.dp),
     ) {
         MonoTopBar(

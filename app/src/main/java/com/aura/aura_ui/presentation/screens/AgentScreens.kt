@@ -61,6 +61,7 @@ import com.aura.aura_ui.ui.components.ChipTone
 import com.aura.aura_ui.ui.components.EmptyState
 import com.aura.aura_ui.ui.components.GhostButton
 import com.aura.aura_ui.ui.components.GroupedList
+import com.aura.aura_ui.ui.components.InkCard
 import com.aura.aura_ui.ui.components.GroupedRow
 import com.aura.aura_ui.ui.components.InkButton
 import com.aura.aura_ui.ui.components.KeyValueRow
@@ -154,13 +155,14 @@ fun AgentHubScreen(vm: AuraViewModel, onNavigate: (String) -> Unit) {
                 )
             }
             Spacer(Modifier.height(20.dp))
-            SurfaceCard {
-                Text("Local only", style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = mono.textPrimary)
+            // Smoked-glass hero, per the approved Agent mockup.
+            InkCard {
+                Text("Local only", style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = mono.textOnInk)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "AURA has no account and no cloud. The only network calls are the provider you choose, an optional Tavily key, and the local MCP client.",
                     style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-                    color = mono.textSecondary,
+                    color = mono.textOnInkDim,
                 )
             }
         }

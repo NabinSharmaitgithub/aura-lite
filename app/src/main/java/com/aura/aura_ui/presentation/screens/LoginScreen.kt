@@ -1,7 +1,6 @@
 package com.aura.aura_ui.presentation.screens
 
 import android.app.Activity
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -87,7 +86,6 @@ fun LoginScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(mono.canvas)
             .statusBarsPadding(),
         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
     ) {

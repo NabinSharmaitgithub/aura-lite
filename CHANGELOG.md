@@ -4,6 +4,17 @@ All notable changes to AURA Lite are documented here. Format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+- UI redesign: Liquid Glass in both light and dark, matching the approved mockups in
+  `design/liquid-glass/`. The MONO identity (black/white/warm grey, blood-red only as the
+  live/alarm accent, green only for toggles/live dots) is preserved, but flat surfaces are now
+  frosted translucent glass — specular top-edge highlights, luminous gradient borders with faint
+  iridescent refraction, soft shadows, larger continuous corners — floating over an aurora
+  backdrop (pearl in light, charcoal in dark), with a floating glass capsule navigation bar and
+  a brighter glass selected pill. Implemented natively in `ui/theme/Glass.kt` and cascaded
+  through the shared components; no new dependency, works back to minSdk 26. Dark mode now
+  applies consistently across grouped-list screens (previously forced light).
+
 ### Fixed
 - Voice: mic permission is now checked before the foreground service launches; missing permission
   or a speech-recognition failure now posts a high-priority "Voice capture failed" notification

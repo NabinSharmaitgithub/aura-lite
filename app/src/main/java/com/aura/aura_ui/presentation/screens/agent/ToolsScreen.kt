@@ -85,7 +85,6 @@ fun ToolsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(scheme.canvas),
     ) {
         // Back is owned by the global capsule nav bar — no redundant top-bar back.
         MonoTopBar(

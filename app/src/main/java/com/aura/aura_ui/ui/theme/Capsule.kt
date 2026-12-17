@@ -8,12 +8,11 @@ import androidx.compose.ui.unit.dp
 import com.aura.aura_ui.presentation.components.rememberMonoScheme
 
 // ============================================================================
-// CAPSULE — the 2026-07-10 design language ("dark + light combined").
+// CAPSULE — now rendered in Liquid Glass (see Glass.kt).
 //
-// Greige canvas, white sheet cards, charcoal grain cards, and ONE vermilion
-// accent — with the black capsule strip as the app's control element (bottom
-// nav on top-level screens). Dark cards live on the light canvas and light
-// content lives inside dark cards: the combination IS the hierarchy.
+// Pearl aurora canvas, frosted glass cards, smoked-glass hero cards, and no
+// colour accent: MONO black/white only, blood-red reserved for live/alarm.
+// The floating glass capsule strip is the app's control element.
 //
 // Reference: user-supplied mockup (skipper-app style) + the Ivory&Onyx/Capsule
 // brainstorm (visual companion, this date). Blood red (Mono.Blood) remains the
@@ -54,60 +53,60 @@ data class CapsuleScheme(
 
 private val CapsuleLight = CapsuleScheme(
     isDark = false,
-    canvas = Color(0xFFEAE8E1),
-    card = Color(0xFFFFFFFF),
-    cardSoft = Color(0xFFF5F3ED),
-    line = Color(0xFFE2DFD5),
-    char = Color(0xFF2B2723),
-    charDeep = Color(0xFF191613),
-    onChar = Color(0xFFF4F1EA),
-    onCharDim = Color(0xFFA5A199),
+    canvas = Color(0xFFF3F1EC),
+    card = Color(0x8CFFFFFF),
+    cardSoft = Color(0x59FFFFFF),
+    line = Color(0x40FFFFFF),
+    char = Color(0xE62A2A2C),
+    charDeep = Color(0xE60A0A0C),
+    onChar = Color(0xFFF5F5F2),
+    onCharDim = Color(0xFF9C9C98),
     charLine = Color(0x1AFFFFFF),
-    ink = Color(0xFF1C1A17),
-    sub = Color(0xFF8A867C),
-    accent = Color(0xFFE4572E),
-    accentSoft = Color(0xFFF9DDCE),
+    ink = Color(0xFF111111),
+    sub = Color(0xFF6B6B68),
+    accent = Color(0xFF111111),
+    accentSoft = Color(0x59FFFFFF),
     onAccent = Color(0xFFFFFFFF),
-    heroCore = Color(0xFFF6CDB2),
-    heroMid = Color(0xFFF5E6D8),
-    heroEdge = Color(0xFFF4F1EA),
-    capsule = Color(0xFF0F0E0C),
-    onCapsule = Color(0xFFF4F1EA),
-    onCapsuleDim = Color(0xFF8F8B82),
-    ok = Color(0xFF3F8F5A),
+    heroCore = Color(0xFFF2EFE9),
+    heroMid = Color(0xFFD8DEE6),
+    heroEdge = Color(0xFFB9CFE8),
+    capsule = Color(0x8CFFFFFF),
+    onCapsule = Color(0xFF111111),
+    onCapsuleDim = Color(0xFF6B6B68),
+    ok = Color(0xFF34C759),
 )
 
 // Dark theme keeps the same combined language, inverted: charcoal canvas,
 // dark sheet cards, and the hero/peach light glowing FROM the dark.
 private val CapsuleDark = CapsuleScheme(
     isDark = true,
-    canvas = Color(0xFF151311),
-    card = Color(0xFF1F1C19),
-    cardSoft = Color(0xFF282520),
-    line = Color(0xFF2E2B26),
-    char = Color(0xFF35302A),
-    charDeep = Color(0xFF1B1916),
-    onChar = Color(0xFFF4F1EA),
-    onCharDim = Color(0xFFA5A199),
+    canvas = Color(0xFF0A0A0C),
+    card = Color(0xD91A1A1E),
+    cardSoft = Color(0xB82E2E33),
+    line = Color(0x33FFFFFF),
+    char = Color(0x33FFFFFF),
+    charDeep = Color(0x14FFFFFF),
+    onChar = Color(0xFFF5F5F2),
+    onCharDim = Color(0xFF9C9C98),
     charLine = Color(0x1AFFFFFF),
-    ink = Color(0xFFF0EDE5),
-    sub = Color(0xFF97938A),
-    accent = Color(0xFFE86A43),
-    accentSoft = Color(0xFF3C241B),
-    onAccent = Color(0xFFFFFFFF),
-    heroCore = Color(0xFF5E3B28),
-    heroMid = Color(0xFF3A2A20),
-    heroEdge = Color(0xFF1F1C19),
-    capsule = Color(0xFF0B0A09),
-    onCapsule = Color(0xFFF4F1EA),
-    onCapsuleDim = Color(0xFF7E7A72),
-    ok = Color(0xFF5CA877),
+    ink = Color(0xFFF2F2EF),
+    sub = Color(0xFFA0A09A),
+    accent = Color(0xFFFFFFFF),
+    accentSoft = Color(0x1FFFFFFF),
+    onAccent = Color(0xFF111111),
+    heroCore = Color(0xFF3A3F4A),
+    heroMid = Color(0xFF23262E),
+    heroEdge = Color(0xFF14161A),
+    capsule = Color(0xCC1A1A1E),
+    onCapsule = Color(0xFFF5F5F2),
+    onCapsuleDim = Color(0xFFA0A09A),
+    ok = Color(0xFF34C759),
 )
 
 object Capsule {
     /** One radius language, softer than Mono's (reference uses large soft radii). */
-    val ShapeHero = RoundedCornerShape(26.dp)
-    val ShapeCard = RoundedCornerShape(22.dp)
+    val ShapeHero = RoundedCornerShape(28.dp)
+    val ShapeCard = RoundedCornerShape(24.dp)
     val ShapeChipWell = RoundedCornerShape(12.dp)
     val ShapePill = RoundedCornerShape(percent = 50)
 

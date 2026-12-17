@@ -60,7 +60,6 @@ fun McpSessionLogScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(scheme.canvas),
     ) {
         // Header: title + subtitle on the left, retention-settings gear on the right.
         Row(

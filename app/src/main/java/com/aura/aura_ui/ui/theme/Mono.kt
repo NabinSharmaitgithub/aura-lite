@@ -10,16 +10,19 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * MONO — "Monochrome plus a drop of blood."
+ * MONO — "Monochrome plus a drop of blood", rendered in Liquid Glass.
  *
+ * The identity is unchanged (black/white/warm grey, blood-red only as the
+ * live/alarm accent); the surfaces are now frosted glass over an aurora
+ * backdrop — see Glass.kt and design/liquid-glass/ for the approved mockups.
  * Every colour in the product comes from here. No raw hex anywhere else.
  */
 object Mono {
     // Canvas / ink
-    val Canvas = Color(0xFFFAFAF8)
+    val Canvas = Color(0xFFF3F1EC)
     val CanvasHigh = Color(0xFFFFFFFF)
-    val Outline = Color(0xFFE8E8E4)
-    val OutlineStrong = Color(0xFFD6D6D1)
+    val Outline = Color(0x59FFFFFF)
+    val OutlineStrong = Color(0x8CFFFFFF)
     val TextPrimary = Color(0xFF111111)
     val TextSecondary = Color(0xFF6B6B68)
     val Ink = Color(0xFF0A0A0A)
@@ -41,10 +44,10 @@ object Mono {
     val ToggleTrackOffDark = Color(0xFF3A3A3A)
 
     // Dark twin
-    val CanvasDark = Color(0xFF0C0C0B)
-    val CardDark = Color(0xFF171716)
-    val ChipDark = Color(0xFF222220)
-    val OutlineDark = Color(0xFF2C2C2A)
+    val CanvasDark = Color(0xFF0A0A0C)
+    val CardDark = Color(0xD91A1A1E)
+    val ChipDark = Color(0xB82E2E33)
+    val OutlineDark = Color(0x33FFFFFF)
     val TextPrimaryDark = Color(0xFFF2F2EF)
     val TextSecondaryDark = Color(0xFFA0A09A)
     val BloodContainerDark = Color(0xFF2A0E11)
@@ -64,9 +67,9 @@ object Mono {
     const val MotionSlow = 400
 
     // Shapes
-    val ShapeCard = RoundedCornerShape(24.dp)
-    val ShapeCardSmall = RoundedCornerShape(16.dp)
-    val ShapeChip = RoundedCornerShape(12.dp)
+    val ShapeCard = RoundedCornerShape(28.dp)
+    val ShapeCardSmall = RoundedCornerShape(20.dp)
+    val ShapeChip = RoundedCornerShape(14.dp)
     val ShapePill = RoundedCornerShape(999.dp)
 
     fun scheme(dark: Boolean = false): MonoScheme = if (dark) MonoScheme.Dark else MonoScheme.Light
@@ -105,9 +108,9 @@ data class MonoScheme(
     val switchOff: Color,
     val successDot: Color,
 ) {
-    val chip: Color get() = if (isDark) Mono.ChipDark else Color(0xFFF2F2EE)
+    val chip: Color get() = if (isDark) Mono.ChipDark else Color(0x80FFFFFF)
     val chipContent: Color get() = textPrimary
-    val card: Color get() = if (isDark) Mono.CardDark else Mono.CanvasHigh
+    val card: Color get() = if (isDark) Mono.CardDark else Color(0xA6FFFFFF)
     val divider: Color get() = outline
     val accent: Color get() = ink
 
@@ -115,8 +118,8 @@ data class MonoScheme(
         val Light = MonoScheme(
             isDark = false,
             canvas = Mono.Canvas,
-            surface = Mono.CanvasHigh,
-            surfaceElevated = Mono.CanvasHigh,
+            surface = Color(0xA6FFFFFF),
+            surfaceElevated = Color(0xC7FFFFFF),
             outline = Mono.Outline,
             outlineStrong = Mono.OutlineStrong,
             textPrimary = Mono.TextPrimary,
@@ -180,8 +183,8 @@ object MonoArgb {
 
 /** Radius tokens. */
 object ShapeTokens {
-    val Card: Dp = 24.dp
-    val CardSmall: Dp = 16.dp
-    val Chip: Dp = 12.dp
+    val Card: Dp = 28.dp
+    val CardSmall: Dp = 20.dp
+    val Chip: Dp = 14.dp
     val Pill: Dp = 100.dp
 }

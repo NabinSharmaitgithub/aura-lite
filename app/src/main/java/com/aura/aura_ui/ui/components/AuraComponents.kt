@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -56,6 +55,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aura.aura_ui.ui.theme.LocalMonoScheme
+import com.aura.aura_ui.ui.theme.glassBorderBrush
+import com.aura.aura_ui.ui.theme.glossyPillBrush
+import com.aura.aura_ui.ui.theme.liquidGlass
+import com.aura.aura_ui.ui.theme.smokedGlass
 import com.aura.aura_ui.ui.theme.MonoStyle
 import com.aura.aura_ui.ui.theme.ShapeTokens
 
@@ -78,10 +81,13 @@ fun InkButton(
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.97f else 1f, tween(150), label = "press")
+    // Glossy glass pill: black glass in light theme, white glass in dark
+    // (blood glass when destructive) — the mockups' Run button.
     val bg = when {
-        !enabled -> mono.ink
-        destructive -> if (pressed) mono.bloodPressed else mono.blood
-        else -> if (pressed) mono.inkPressed else mono.ink
+        destructive -> androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(if (pressed) mono.bloodPressed else mono.blood, mono.bloodPressed),
+        )
+        else -> mono.glossyPillBrush(pressed)
     }
     Row(
         modifier = modifier
@@ -91,6 +97,7 @@ fun InkButton(
             .alpha(if (enabled) 1f else 0.4f)
             .clip(CircleShape)
             .background(bg)
+            .border(1.dp, mono.glassBorderBrush(), CircleShape)
             .clickable(
                 interactionSource = source,
                 indication = null,
@@ -135,13 +142,7 @@ fun SecondaryButton(
             .heightIn(min = 48.dp)
             .scale(scale)
             .alpha(if (enabled) 1f else 0.4f)
-            .clip(CircleShape)
-            .background(if (pressed) mono.canvas else mono.surface)
-            .then(
-                BorderStroke(1.dp, mono.outline).let {
-                    Modifier.border(it, CircleShape)
-                },
-            )
+            .liquidGlass(mono, CircleShape, strong = pressed, elevation = 6.dp)
             .clickable(interactionSource = source, indication = null, enabled = enabled) { onClick() }
             .padding(horizontal = 20.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.Center,
@@ -189,9 +190,7 @@ fun SurfaceCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(ShapeTokens.Card))
-            .background(mono.surface)
-            .border(1.dp, mono.outline, RoundedCornerShape(ShapeTokens.Card))
+            .liquidGlass(mono, RoundedCornerShape(ShapeTokens.Card))
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(contentPadding),
     ) { content() }
@@ -208,8 +207,7 @@ fun InkCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(ShapeTokens.Card))
-            .background(mono.ink)
+            .smokedGlass(mono, RoundedCornerShape(ShapeTokens.Card))
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(contentPadding),
     ) { content() }
@@ -238,9 +236,7 @@ fun GroupedList(
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(ShapeTokens.Card))
-                .background(mono.surface)
-                .border(1.dp, mono.outline, RoundedCornerShape(ShapeTokens.Card)),
+                .liquidGlass(mono, RoundedCornerShape(ShapeTokens.Card)),
         ) { content() }
     }
 }
@@ -268,12 +264,11 @@ fun GroupedRow(
             if (icon != null) {
                 Box(
                     Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(13.dp))
-                        .background(mono.inkSoft),
+                        .size(42.dp)
+                        .liquidGlass(mono, CircleShape, strong = true, elevation = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(icon, contentDescription = null, tint = mono.textOnInk, modifier = Modifier.size(20.dp))
+                    Icon(icon, contentDescription = null, tint = mono.textPrimary, modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(16.dp))
             }
@@ -331,7 +326,7 @@ fun StatusChip(
 ) {
     val mono = LocalMonoScheme.current
     val dot = when (tone) {
-        ChipTone.Idle -> mono.textOnInkDim
+        ChipTone.Idle -> mono.textSecondary
         ChipTone.Live -> mono.successDot
         ChipTone.Broken -> mono.blood
         ChipTone.On -> mono.successDot
@@ -339,8 +334,7 @@ fun StatusChip(
     Row(
         modifier = modifier
             .height(32.dp)
-            .clip(CircleShape)
-            .background(mono.inkSoft)
+            .liquidGlass(mono, CircleShape, elevation = 4.dp)
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -355,12 +349,12 @@ fun StatusChip(
         Text(
             label,
             style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
-            color = mono.textOnInk,
+            color = mono.textPrimary,
             maxLines = 1,
         )
         if (count != null) {
             Spacer(Modifier.width(6.dp))
-            Text("$count", style = MonoStyle, color = mono.textOnInkDim)
+            Text("$count", style = MonoStyle, color = mono.textSecondary)
         }
     }
 }
@@ -417,8 +411,10 @@ fun AuraTextField(
             .fillMaxWidth()
             .heightIn(min = minHeight)
             .clip(RoundedCornerShape(ShapeTokens.CardSmall))
-            .background(mono.surfaceElevated)
-            .border(1.dp, mono.outline, RoundedCornerShape(ShapeTokens.CardSmall))
+            .background(
+                androidx.compose.ui.graphics.Color.White.copy(alpha = if (mono.isDark) 0.05f else 0.28f),
+            )
+            .border(1.dp, mono.glassBorderBrush(), RoundedCornerShape(ShapeTokens.CardSmall))
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = if (singleLine) Alignment.CenterVertically else Alignment.Top,
     ) {
@@ -488,7 +484,8 @@ fun PermissionBanner(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(ShapeTokens.CardSmall))
-            .background(mono.bloodContainer)
+            .background(mono.bloodContainer.copy(alpha = if (mono.isDark) 0.55f else 0.72f))
+            .border(1.dp, mono.blood.copy(alpha = 0.28f), RoundedCornerShape(ShapeTokens.CardSmall))
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -544,6 +541,7 @@ fun Badge(text: String, modifier: Modifier = Modifier, tone: ChipTone = ChipTone
         modifier = modifier
             .clip(RoundedCornerShape(ShapeTokens.Chip))
             .background(bg)
+            .border(1.dp, mono.glassBorderBrush(), RoundedCornerShape(ShapeTokens.Chip))
             .padding(horizontal = 8.dp, vertical = 3.dp),
         style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
         color = fg,

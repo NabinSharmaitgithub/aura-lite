@@ -66,6 +66,7 @@ import com.aura.aura_ui.ui.components.SecondaryButton
 import com.aura.aura_ui.ui.components.StatusChip
 import com.aura.aura_ui.ui.components.SurfaceCard
 import com.aura.aura_ui.ui.theme.LocalMonoScheme
+import com.aura.aura_ui.ui.theme.liquidGlass
 import com.aura.aura_ui.ui.theme.MonoStyle
 import com.aura.aura_ui.ui.theme.MonoStyleSmall
 import kotlin.math.roundToInt
@@ -246,12 +247,11 @@ fun AuraHomeScreen(
                     Box(
                         Modifier
                             .size(52.dp)
-                            .clip(CircleShape)
-                            .background(mono.ink)
+                            .liquidGlass(mono, CircleShape, strong = true, elevation = 8.dp)
                             .clickable { onNavigate(Routes.PROFILE) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(avatarLetter, style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = mono.textOnInk)
+                        Text(avatarLetter, style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = mono.textPrimary)
                     }
                 }
             }
@@ -309,16 +309,21 @@ fun AuraHomeScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             Modifier
-                                .size(44.dp)
-                                .clip(CircleShape)
-                                .background(if (listening) mono.ink else mono.surfaceElevated)
+                                .size(46.dp)
+                                .then(
+                                    if (listening) {
+                                        Modifier.clip(CircleShape).background(mono.blood)
+                                    } else {
+                                        Modifier.liquidGlass(mono, CircleShape, strong = true, elevation = 5.dp)
+                                    },
+                                )
                                 .clickable { vm.startListening() },
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 Icons.Outlined.Mic,
                                 contentDescription = "Voice input",
-                                tint = if (listening) mono.textOnInk else mono.textPrimary,
+                                tint = if (listening) androidx.compose.ui.graphics.Color.White else mono.textPrimary,
                                 modifier = Modifier.size(20.dp),
                             )
                         }
@@ -353,8 +358,7 @@ fun AuraHomeScreen(
                     items(suggestions) { prompt ->
                         Box(
                             Modifier
-                                .clip(CircleShape)
-                                .background(mono.surface)
+                                .liquidGlass(mono, RoundedCornerShape(18.dp), elevation = 5.dp)
                                 .clickable {
                                     goal = prompt
                                 }

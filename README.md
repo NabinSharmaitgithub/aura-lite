@@ -84,7 +84,7 @@ The README is the map of the implementation; those six files remain the authorit
 | Source size | 81 Kotlin files, ~15,000 lines |
 | Device tools | 50 tool definitions in one catalog (spec text says 45; the catalog covers every name listed there plus `run_steps`, browser helpers and the Backblaze B2 tools) |
 | LLM providers | 14 built-in endpoints + custom OpenAI-compatible endpoint |
-| Design | MONO: white canvas, black ink, blood-red semantics, floating capsule navigation |
+| Design | Liquid Glass over the MONO identity: frosted translucent surfaces on an aurora backdrop (pearl light / charcoal dark), black ink, blood-red live/alarm semantics, floating glass capsule navigation — see `design/liquid-glass/` |
 | Storage | Room v1, DataStore preferences, EncryptedSharedPreferences, JSONL sessions, JSON learnings (+ opt-in Backblaze B2 file storage, see `backblaze/README.md`) |
 | Release ABIs | `arm64-v8a`, `armeabi-v7a` |
 
@@ -109,7 +109,7 @@ The README is the map of the implementation; those six files remain the authorit
 │       ├── AndroidManifest.xml
 │       ├── assets/                         skills, eval tasks, onboarding copy, deeplinks, judge prompt
 │       ├── java/com/aura/aura_ui/
-│       └── res/                            MONO resources, icons, XML configs
+│       └── res/                            Liquid Glass / MONO resources, icons, XML configs
 ├── mcp-server/
 │   ├── build.gradle.kts
 │   ├── consumer-rules.pro
@@ -149,7 +149,7 @@ The README is the map of the implementation; those six files remain the authorit
 | `presentation/` | Shared `AuraViewModel`, navigation shell, routes, all Compose screens, onboarding |
 | `receivers/` | Boot rescheduling for reminders and workers |
 | `services/` | Assistant foreground service, wake-word listening service |
-| `ui/` | MONO theme tokens, typography, shared components |
+| `ui/` | Liquid Glass + MONO theme tokens (`Glass.kt`, `Mono.kt`), typography, shared components |
 | `voice/` | Wake word, Silero VAD, STT/TTS engine |
 | `worker/` | Retention pruning worker |
 | root | `AuraApplication`, `MainActivity` (consent launcher, deep links) |
@@ -318,10 +318,14 @@ same trace the agent produced.
 
 ### Design system
 
-`ui/theme/Mono.kt` is the only place raw colours are defined; every Compose screen and Android View
-uses those tokens (or `MonoArgb` for `Paint`/`Color` APIs). Navigation is a single floating black
-capsule: four top-level icons, switching to back + title on subpages. No drawer, top app bar or tab
-bar.
+Liquid Glass over the MONO identity (approved mockups in `design/liquid-glass/`):
+`ui/theme/Glass.kt` defines the glass treatment — frosted translucent surfaces, specular
+top-edge highlights, luminous gradient borders, aurora backdrop — and `ui/theme/Mono.kt` remains
+the only place raw colours are defined; every Compose screen and Android View uses those tokens
+(or `MonoArgb` for `Paint`/`Color` APIs). Both light (pearl glass, glossy black primary pill)
+and dark (smoked glass, glossy white primary pill) ship and follow the dark-theme setting.
+Navigation is a single floating glass capsule: four labelled top-level tabs with a brighter
+glass selected pill, switching to back + title on subpages. No drawer, top app bar or tab bar.
 
 ---
 

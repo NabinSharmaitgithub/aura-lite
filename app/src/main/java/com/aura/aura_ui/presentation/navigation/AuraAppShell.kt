@@ -1,6 +1,5 @@
 package com.aura.aura_ui.presentation.navigation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,6 +72,10 @@ import com.aura.aura_ui.presentation.screens.TrustedDevicesScreen
 import com.aura.aura_ui.presentation.screens.VoiceSettingsScreen
 import com.aura.aura_ui.presentation.screens.WakeWordScreen
 import com.aura.aura_ui.ui.theme.LocalMonoScheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.graphics.Color
+import com.aura.aura_ui.ui.theme.LiquidGlassBackdrop
+import com.aura.aura_ui.ui.theme.liquidGlass
 import com.aura.aura_ui.ui.theme.MonoStyleSmall
 
 @Composable
@@ -85,6 +88,7 @@ fun AuraRoot(
     val settings by vm.settings.collectAsStateWithLifecycle()
     val firebaseEmail by vm.firebaseEmail.collectAsStateWithLifecycle()
 
+    LiquidGlassBackdrop(scheme = LocalMonoScheme.current) {
     if (firebaseEmail == null && !settings.initialAuthPrompted) {
         LoginScreen(
             vm = vm,
@@ -97,6 +101,7 @@ fun AuraRoot(
         }
     } else {
         AuraAppShell(vm = vm, deepLinkRoute = deepLinkRoute, onDeepLinkConsumed = onDeepLinkConsumed)
+    }
     }
 }
 
@@ -135,7 +140,7 @@ fun AuraAppShell(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = mono.canvas,
+        containerColor = Color.Transparent,
         contentColor = mono.textPrimary,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
@@ -267,32 +272,32 @@ private fun CapsuleBar(
         Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 24.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
         if (topLevel) {
+            // Floating liquid-glass capsule; content blurs (frosts) behind it
+            // and the selected tab sits in a brighter glass pill, per mockup.
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .height(62.dp)
-                    .clip(CircleShape)
-                    .background(mono.ink)
-                    .padding(horizontal = 8.dp),
+                    .height(68.dp)
+                    .liquidGlass(mono, CircleShape, strong = true, elevation = 16.dp)
+                    .padding(horizontal = 6.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                CapsuleTab(Icons.Outlined.Home, "Home", route == Routes.HOME || route == null) { onNavigate(Routes.HOME) }
-                CapsuleTab(Icons.Outlined.Psychology, "Agent", route == Routes.AGENT) { onNavigate(Routes.AGENT) }
-                CapsuleTab(Icons.Outlined.History, "Activity", route == Routes.ACTIVITY) { onNavigate(Routes.ACTIVITY) }
-                CapsuleTab(Icons.Outlined.Settings, "Settings", route == Routes.SETTINGS) { onNavigate(Routes.SETTINGS) }
+                CapsuleTab(Icons.Outlined.Home, "Home", route == Routes.HOME || route == null, Modifier.weight(1f)) { onNavigate(Routes.HOME) }
+                CapsuleTab(Icons.Outlined.Psychology, "Agent", route == Routes.AGENT, Modifier.weight(1f)) { onNavigate(Routes.AGENT) }
+                CapsuleTab(Icons.Outlined.History, "Activity", route == Routes.ACTIVITY, Modifier.weight(1f)) { onNavigate(Routes.ACTIVITY) }
+                CapsuleTab(Icons.Outlined.Settings, "Settings", route == Routes.SETTINGS, Modifier.weight(1f)) { onNavigate(Routes.SETTINGS) }
             }
         } else {
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .height(58.dp)
-                    .clip(CircleShape)
-                    .background(mono.ink)
+                    .height(60.dp)
+                    .liquidGlass(mono, CircleShape, strong = true, elevation = 16.dp)
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -300,13 +305,13 @@ private fun CapsuleBar(
                     Modifier.size(44.dp).clip(CircleShape).clickable { onBack() },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Outlined.ArrowBack, contentDescription = "Back", tint = mono.textOnInk, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.ArrowBack, contentDescription = "Back", tint = mono.textPrimary, modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(4.dp))
                 Text(
                     Routes.titleFor(route),
                     style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
-                    color = mono.textOnInk,
+                    color = mono.textPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -314,7 +319,7 @@ private fun CapsuleBar(
                 Text(
                     route?.substringBefore('/')?.uppercase().orEmpty(),
                     style = MonoStyleSmall,
-                    color = mono.textOnInkDim,
+                    color = mono.textSecondary,
                 )
                 Spacer(Modifier.width(12.dp))
             }
@@ -327,22 +332,31 @@ private fun CapsuleTab(
     icon: ImageVector,
     label: String,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val mono = LocalMonoScheme.current
-    Box(
-        Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(if (selected) mono.inkPressed else androidx.compose.ui.graphics.Color.Transparent)
-            .clickable { onClick() },
-        contentAlignment = Alignment.Center,
+    val tabModifier = if (selected) {
+        modifier.height(56.dp).liquidGlass(mono, CircleShape, strong = true, elevation = 6.dp)
+    } else {
+        modifier.height(56.dp).clip(CircleShape)
+    }
+    Column(
+        tabModifier.clickable { onClick() },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
         Icon(
             icon,
             contentDescription = label,
-            tint = if (selected) mono.textOnInk else mono.textOnInkDim,
+            tint = if (selected) mono.textPrimary else mono.textSecondary,
             modifier = Modifier.size(22.dp),
+        )
+        Text(
+            label,
+            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            color = if (selected) mono.textPrimary else mono.textSecondary,
+            maxLines = 1,
         )
     }
 }

@@ -25,8 +25,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aura.aura_ui.ui.theme.Mono
-import com.aura.aura_ui.ui.theme.canvasBrush
-import com.aura.aura_ui.ui.theme.rememberWarmScheme
 
 // ============================================================================
 // AURA SCREEN SCAFFOLD — the single container every screen sits in.
@@ -47,12 +45,12 @@ fun AuraScreenScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scheme = rememberMonoScheme()
-    val warm = rememberWarmScheme()
     val scroll = rememberScrollState()
+    // Transparent: the aurora backdrop is painted once at the root
+    // (LiquidGlassBackdrop in AuraRoot) so glass surfaces refract it.
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(warm.canvasBrush())
             .statusBarsPadding(),
     ) {
         // Capsule design (2026-07-10): back lives in the bottom capsule strip

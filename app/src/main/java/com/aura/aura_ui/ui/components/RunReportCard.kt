@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.aura.aura_ui.ui.theme.LocalMonoScheme
 import com.aura.aura_ui.ui.theme.MonoStyle
 import com.aura.aura_ui.ui.theme.MonoStyleSmall
+import com.aura.aura_ui.ui.theme.liquidGlass
 
 /**
  * Run report card with lightweight markdown-capable rendering (headings, bullets, bold-ish
@@ -30,8 +31,7 @@ fun RunReportCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(mono.surface)
+            .liquidGlass(mono, RoundedCornerShape(24.dp))
             .padding(16.dp),
     ) {
         Text(title, style = MonoStyle, color = mono.textPrimary)
